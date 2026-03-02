@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maharani Couture | Luxury Bridal Atelier</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ========== Custom Properties ========== */
+        :root {
+            --wine: #4A1C2A;
+            --wine-deep: #2E1118;
+            --wine-light: #6B2D3B;
+            --ivory: #FDF8F5;
+            --ivory-warm: #F7EDE8;
+            --champagne: #D4B896;
+            --champagne-light: #E8D5C4;
+            --rose-gold: #B8998C;
+            --charcoal: #2C2826;
+        }
+
+        /* ========== Base Styles ========== */
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            background-color: var(--ivory);
+            color: var(--charcoal);
+            overflow-x: hidden;
+        }
+
+        .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* ========== Custom Scrollbar ========== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--ivory-warm);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--champagne);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--wine-light);
+        }
+
+        /* ========== Animations ========== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 1.2s ease-out forwards;
+        }
+
+        .animate-delay-1 { animation-delay: 0.2s; }
+        .animate-delay-2 { animation-delay: 0.4s; }
+        .animate-delay-3 { animation-delay: 0.6s; }
+        .animate-delay-4 { animation-delay: 0.8s; }
+
+        /* ========== Scroll Reveal ========== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== Navbar Styles ========== */
+        .navbar {
+            transition: all 0.4s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(253, 248, 245, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(74, 28, 42, 0.08);
+        }
+
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--wine);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* ========== Hero Section ========== */
+        .hero-gradient {
+            background: linear-gradient(
+                135deg,
+                rgba(74, 28, 42, 0.85) 0%,
+                rgba(107, 45, 59, 0.75) 50%,
+                rgba(46, 17, 24, 0.9) 100%
+            );
+        }
+
+        .hero-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4B896' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* ========== Buttons ========== */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--wine) 0%, var(--wine-light) 100%);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(74, 28, 42, 0.3);
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--champagne);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .btn-secondary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--champagne);
+            transition: width 0.4s ease;
+            z-index: -1;
+        }
+
+        .btn-secondary:hover::before {
+            width: 100%;
+        }
+
+        .btn-secondary:hover {
+            color: var(--wine-deep);
+        }
+
+        /* ========== Collection Cards ========== */
+        .collection-card {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .collection-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                transparent 0%,
+                transparent 50%,
+                rgba(46, 17, 24, 0.9) 100%
+            );
+            z-index: 1;
+            transition: all 0.5s ease;
+        }
+
+        .collection-card:hover::before {
+            background: linear-gradient(
+                180deg,
+                rgba(74, 28, 42, 0.3) 0%,
+                rgba(46, 17, 24, 0.95) 100%
+            );
+        }
+
+        .collection-card img {
+            transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .collection-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .collection-card:hover {
+            box-shadow: 0 25px 60px rgba(74, 28, 42, 0.25);
+        }
+
+        .collection-content {
+            transition: all 0.5s ease;
+        }
+
+        .collection-card:hover .collection-content {
+            transform: translateY(-10px);
+        }
+
+        /* ========== Gallery ========== */
+        .gallery-item {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-item img {
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                transparent 0%,
+                rgba(74, 28, 42, 0.7) 100%
+            );
+            opacity: 0;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* ========== Testimonials ========== */
+        .testimonial-card {
+            background: linear-gradient(135deg, #fff 0%, var(--ivory-warm) 100%);
+            transition: all 0.4s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(74, 28, 42, 0.12);
+        }
+
+        .quote-mark {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 8rem;
+            line-height: 0;
+            color: var(--champagne);
+            opacity: 0.5;
+        }
+
+        /* ========== Decorative Elements ========== */
+        .ornament {
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--champagne), transparent);
+            margin: 0 auto;
+        }
+
+        .glow-accent {
+            box-shadow: 0 0 60px rgba(212, 184, 150, 0.3);
+        }
+
+        /* ========== Mobile Menu ========== */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        /* ========== Section Divider ========== */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--champagne-light), transparent);
+        }
+
+        /* ========== Floating Elements ========== */
+        .float-element {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- ========== NAVBAR ========== -->
+    <nav id="navbar" class="navbar fixed top-0 left-0 right-0 z-50 py-5 px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3">
+                <span class="font-serif text-2xl md:text-3xl font-semibold tracking-wide" style="color: var(--wine);">
+                    Maharani
+                </span>
+                <span class="hidden sm:block text-xs tracking-[0.3em] uppercase" style="color: var(--rose-gold);">Couture</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex items-center gap-10">
+                <a href="#collections" class="nav-link text-sm tracking-wider uppercase" style="color: var(--charcoal);">Collections</a>
+                <a href="#experience" class="nav-link text-sm tracking-wider uppercase" style="color: var(--charcoal);">Experience</a>
+                <a href="#gallery" class="nav-link text-sm tracking-wider uppercase" style="color: var(--charcoal);">Gallery</a>
+                <a href="#testimonials" class="nav-link text-sm tracking-wider uppercase" style="color: var(--charcoal);">Testimonials</a>
+                <a href="#contact" class="btn-primary text-white text-sm tracking-wider uppercase px-6 py-3 rounded-sm">
+                    Book Appointment
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menuBtn" class="lg:hidden flex flex-col gap-1.5 p-2" aria-label="Toggle Menu">
+                <span class="block w-6 h-0.5 bg-current transition-all duration-300" style="color: var(--wine);"></span>
+                <span class="block w-6 h-0.5 bg-current transition-all duration-300" style="color: var(--wine);"></span>
+                <span class="block w-4 h-0.5 bg-current transition-all duration-300" style="color: var(--wine);"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenu" class="mobile-menu fixed inset-0 z-40 lg:hidden" style="background: var(--ivory);">
+        <div class="flex flex-col items-center justify-center h-full gap-8">
+            <a href="#collections" class="mobile-link font-serif text-3xl" style="color: var(--wine);">Collections</a>
+            <a href="#experience" class="mobile-link font-serif text-3xl" style="color: var(--wine);">Experience</a>
+            <a href="#gallery" class="mobile-link font-serif text-3xl" style="color: var(--wine);">Gallery</a>
+            <a href="#testimonials" class="mobile-link font-serif text-3xl" style="color: var(--wine);">Testimonials</a>
+            <a href="#contact" class="btn-primary text-white tracking-wider uppercase px-8 py-4 rounded-sm mt-4">
+                Book Appointment
+            </a>
+        </div>
+    </div>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image Placeholder with Gradient -->
+        <div class="absolute inset-0 hero-gradient hero-pattern"></div>
+        
+        <!-- Decorative Elements -->
+        <div class="absolute top-20 left-10 w-32 h-32 rounded-full opacity-20 float-element" style="background: radial-gradient(circle, var(--champagne) 0%, transparent 70%);"></div>
+        <div class="absolute bottom-20 right-10 w-48 h-48 rounded-full opacity-15 float-element" style="background: radial-gradient(circle, var(--champagne-light) 0%, transparent 70%); animation-delay: -3s;"></div>
+
+        <!-- Content -->
+        <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+            <!-- Ornament -->
+            <div class="flex items-center justify-center gap-4 mb-8 animate-fade-in">
+                <span class="w-12 h-px" style="background: var(--champagne);"></span>
+                <span class="text-xs tracking-[0.4em] uppercase" style="color: var(--champagne);">Est. 2015 · New Delhi</span>
+                <span class="w-12 h-px" style="background: var(--champagne);"></span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-medium leading-tight mb-8 animate-fade-in-up" style="color: var(--ivory);">
+                Enter Like Royalty.<br>
+                <span class="italic font-light" style="color: var(--champagne);">Leave Like a Queen.</span>
+            </h1>
+
+            <!-- Subheading -->
+            <p class="text-base md:text-lg lg:text-xl max-w-2xl mx-auto mb-12 leading-relaxed animate-fade-in-up animate-delay-1" style="color: var(--champagne-light);">
+                Where heritage meets haute couture. Experience the art of bridal elegance at India's most exclusive atelier, where every masterpiece is crafted for the queen within you.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 animate-fade-in-up animate-delay-2">
+                <a href="#contact" class="btn-primary text-white text-sm tracking-widest uppercase px-10 py-4 rounded-sm w-full sm:w-auto">
+                    Book a Private Bridal Experience
+                </a>
+                <a href="#experience" class="btn-secondary text-sm tracking-widest uppercase px-10 py-4 rounded-sm w-full sm:w-auto" style="color: var(--champagne);">
+                    Visit Our Couture Boutique
+                </a>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-fade-in animate-delay-3">
+                <div class="flex flex-col items-center gap-3">
+                    <span class="text-xs tracking-widest uppercase" style="color: var(--champagne-light);">Discover</span>
+                    <div class="w-px h-12" style="background: linear-gradient(180deg, var(--champagne), transparent);"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SIGNATURE COLLECTIONS ========== -->
+    <section id="collections" class="py-24 md:py-32 px-6" style="background: var(--ivory);">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-16 md:mb-20 reveal">
+                <span class="text-xs tracking-[0.4em] uppercase mb-4 block" style="color: var(--rose-gold);">Our Legacy</span>
+                <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl mb-6" style="color: var(--wine);">
+                    Signature Collections
+                </h2>
+                <div class="ornament mb-6"></div>
+                <p class="max-w-xl mx-auto" style="color: var(--charcoal);">
+                    Curated with reverence for tradition and an eye for contemporary elegance. Each piece tells a story of artistry passed down through generations.
+                </p>
+            </div>
+
+            <!-- Collection Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+                <!-- Sarees -->
+                <div class="collection-card rounded-sm cursor-pointer reveal" style="height: 480px;">
+                    <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&h=800&fit=crop" 
+                         alt="Bridal Sarees" 
+                         class="absolute inset-0 w-full h-full object-cover">
+                    <div class="collection-content absolute bottom-0 left-0 right-0 p-6 z-10">
+                        <span class="text-xs tracking-widest uppercase" style="color: var(--champagne);">Heritage</span>
+                        <h3 class="font-serif text-2xl md:text-3xl text-white mt-2">Bridal Sarees</h3>
+                        <p class="text-sm mt-3 opacity-80" style="color: var(--ivory-warm);">
+                            Handwoven dreams in silk & zari
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Lehengas -->
+                <div class="collection-card rounded-sm cursor-pointer reveal animate-delay-1" style="height: 480px;">
+                    <img src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=600&h=800&fit=crop" 
+                         alt="Wedding Lehengas" 
+                         class="absolute inset-0 w-full h-full object-cover">
+                    <div class="collection-content absolute bottom-0 left-0 right-0 p-6 z-10">
+                        <span class="text-xs tracking-widest uppercase" style="color: var(--champagne);">Opulence</span>
+                        <h3 class="font-serif text-2xl md:text-3xl text-white mt-2">Wedding Lehengas</h3>
+                        <p class="text-sm mt-3 opacity-80" style="color: var(--ivory-warm);">
+                            Regal silhouettes, timeless allure
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Designer Suits -->
+                <div class="collection-card rounded-sm cursor-pointer reveal animate-delay-2" style="height: 480px;">
+                    <img src="https://images.unsplash.com/photo-1594463750939-ebb28c3f7f75?w=600&h=800&fit=crop" 
+                         alt="Designer Suits" 
+                         class="absolute inset-0 w-full h-full object-cover">
+                    <div class="collection-content absolute bottom-0 left-0 right-0 p-6 z-10">
+                        <span class="text-xs tracking-widest uppercase" style="color: var(--champagne);">Elegance</span>
+                        <h3 class="font-serif text-2xl md:text-3xl text-white mt-2">Designer Suits</h3>
+                        <p class="text-sm mt-3 opacity-80" style="color: var(--ivory-warm);">
+                            Contemporary grace, couture finesse
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Accessories -->
+                <div class="collection-card rounded-sm cursor-pointer reveal animate-delay-3" style="height: 480px;">
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&h=800&fit=crop" 
+                         alt="Luxury Accessories" 
+                         class="absolute inset-0 w-full h-full object-cover">
+                    <div class="collection-content absolute bottom-0 left-0 right-0 p-6 z-10">
+                        <span class="text-xs tracking-widest uppercase" style="color: var(--champagne);">Finishing</span>
+                        <h3 class="font-serif text-2xl md:text-3xl text-white mt-2">Luxury Accessories</h3>
+                        <p class="text-sm mt-3 opacity-80" style="color: var(--ivory-warm);">
+                            The crowning glory details
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- ========== THE COUTURE EXPERIENCE ========== -->
+    <section id="experience" class="py-24 md:py-32 px-6" style="background: var(--ivory);">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <!-- Image Side -->
+                <div class="relative reveal">
+                    <div class="relative overflow-hidden rounded-sm glow-accent">
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800&h=1000&fit=crop" 
+                             alt="Boutique Interior" 
+                             class="w-full h-auto object-cover">
+                    </div>
+                    <!-- Floating Card -->
+                    <div class="absolute -bottom-8 -right-8 p-8 rounded-sm shadow-2xl hidden md:block" style="background: var(--wine); max-width: 280px;">
+                        <span class="font-serif text-5xl font-light" style="color: var(--champagne);">15+</span>
+                        <p class="text-white mt-2 text-sm tracking-wide">Years of crafting bridal dreams into reality</p>
+                    </div>
+                </div>
+
+                <!-- Content Side -->
+                <div class="reveal">
+                    <span class="text-xs tracking-[0.4em] uppercase mb-4 block" style="color: var(--rose-gold);">The Journey</span>
+                    <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl mb-8 leading-tight" style="color: var(--wine);">
+                        The Couture<br>
+                        <span class="italic font-light">Experience</span>
+                    </h2>
+                    
+                    <div class="space-y-6 mb-10" style="color: var(--charcoal);">
+                        <p class="text-lg leading-relaxed">
+                            Step into a sanctuary where time slows down, and every moment is devoted to you. At Maharani Couture, we believe that finding your bridal ensemble should be as extraordinary as the day itself.
+                        </p>
+                        <p class="leading-relaxed">
+                            Our private styling suites offer an intimate haven where master craftsmen, heritage textiles, and your dreams converge. Each consultation is a journey of discovery—understanding your vision, honoring your heritage, and creating a masterpiece uniquely yours.
+                        </p>
+                    </div>
+
+                    <!-- Features -->
+                    <div class="grid sm:grid-cols-2 gap-6 mb-10">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background: var(--champagne-light);">
+                                <svg class="w-5 h-5" style="color: var(--wine);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-lg mb-1" style="color: var(--wine);">Private Trials</h4>
+                                <p class="text-sm opacity-80">Exclusive styling suites</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background: var(--champagne-light);">
+                                <svg class="w-5 h-5" style="color: var(--wine);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-lg mb-1" style="color: var(--wine);">Personal Stylists</h4>
+                                <p class="text-sm opacity-80">Dedicated couture experts</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background: var(--champagne-light);">
+                                <svg class="w-5 h-5" style="color: var(--wine);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-lg mb-1" style="color: var(--wine);">Bespoke Creations</h4>
+                                <p class="text-sm opacity-80">Made-to-measure artistry</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background: var(--champagne-light);">
+                                <svg class="w-5 h-5" style="color: var(--wine);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-lg mb-1" style="color: var(--wine);">Heritage Fabrics</h4>
+                                <p class="text-sm opacity-80">Rare textiles & weaves</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#contact" class="btn-primary inline-block text-white text-sm tracking-widest uppercase px-10 py-4 rounded-sm">
+                        Schedule Your Experience
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== EDITORIAL GALLERY ========== -->
+    <section id="gallery" class="py-24 md:py-32" style="background: var(--wine-deep);">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-16 md:mb-20 reveal">
+                <span class="text-xs tracking-[0.4em] uppercase mb-4 block" style="color: var(--champagne);">Visual Stories</span>
+                <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl mb-6 text-white">
+                    Editorial Gallery
+                </h2>
+                <div class="ornament mb-6"></div>
+                <p class="max-w-xl mx-auto" style="color: var(--champagne-light);">
+                    A glimpse into the world of Maharani brides—radiant, regal, and resplendent.
+                </p>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 reveal">
+                <!-- Large Image -->
+                <div class="gallery-item col-span-2 row-span-2 rounded-sm" style="height: 500px;">
+                    <img src="https://images.unsplash.com/photo-1595981267035-7b04ca84a82d?w=800&h=1000&fit=crop" 
+                         alt="Bridal Portrait" 
+                         class="w-full h-full object-cover">
+                    <div class="gallery-overlay">
+                        <span class="font-serif text-2xl text-white">The Royal Collection</span>
+                    </div>
+                </div>
+                
+                <!-- Small Images -->
+                <div class="gallery-item rounded-sm" style="height: 242px;">
+                    <img src="https://images.unsplash.com/photo-1600367163359-d51d40bcb5f8?w=400&h=500&fit=crop" 
+                         alt="Detail Shot" 
+                         class="w-full h-full object-cover">
+                    <div class="gallery-overlay">
+                        <span class="font-serif text-lg text-white">Intricate Details</span>
+                    </div>
+                </div>
+                
+                <div class="gallery-item rounded-sm" style="height: 242px;">
+                    <img src="https://images.unsplash.com/photo-1605774337664-7a846e9cdf17?w=400&h=500&fit=crop" 
+                         alt="Jewelry" 
+                         class="w-full h-full object-cover">
+                    <div class="gallery-overlay">
+                        <span class="font-serif text-lg text-white">Royal Adornments</span>
+                    </div>
+                </div>
+                
+                <div class="gallery-item rounded-sm" style="height: 242px;">
+                    <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=400&h=500&fit=crop" 
+                         alt="Fabric Detail" 
+                         class="w-full h-full object-cover">
+                    <div class="gallery-overlay">
+                        <span class="font-serif text-lg text-white">Heritage Weaves</span>
+                    </div>
+                </div>
+                
+                <div class="gallery-item rounded-sm" style="height: 242px;">
+                    <img src="https://images.unsplash.com/photo-1519657337289-077653f724ed?w=400&h=500&fit=crop" 
+                         alt="Bridal Look" 
+                         class="w-full h-full object-cover">
+                    <div class="gallery-overlay">
+                        <span class="font-serif text-lg text-white">Timeless Beauty</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TESTIMONIALS ========== -->
+    <section id="testimonials" class="py-24 md:py-32 px-6" style="background: var(--ivory-warm);">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-16 md:mb-20 reveal">
+                <span class="text-xs tracking-[0.4em] uppercase mb-4 block" style="color: var(--rose-gold);">Love Letters</span>
+                <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl mb-6" style="color: var(--wine);">
+                    Words from Our Queens
+                </h2>
+                <div class="ornament"></div>
+            </div>
+
+            <!-- Testimonials Grid -->
+            <div class="grid md:grid-cols-3 gap-8 reveal">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card p-8 md:p-10 rounded-sm">
+                    <span class="quote-mark">"</span>
+                    <p class="text-lg leading-relaxed mb-8 -mt-8" style="color: var(--charcoal);">
+                        Walking into Maharani Couture felt like stepping into a dream. Every detail of my lehenga was crafted with such love and precision—I truly felt like royalty on my special day.
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-full overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&h=100&fit=crop" 
+                                 alt="Priya Malhotra" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-serif text-lg" style="color: var(--wine);">Priya Malhotra</h4>
+                            <p class="text-sm" style="color: var(--rose-gold);">Delhi, December 2024</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card p-8 md:p-10 rounded-sm">
+                    <span class="quote-mark">"</span>
+                    <p class="text-lg leading-relaxed mb-8 -mt-8" style="color: var(--charcoal);">
+                        The team understood my vision from the very first consultation. My bespoke saree was nothing short of a masterpiece—a perfect blend of tradition and modern elegance.
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-full overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop" 
+                                 alt="Ananya Sharma" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-serif text-lg" style="color: var(--wine);">Ananya Sharma</h4>
+                            <p class="text-sm" style="color: var(--rose-gold);">Mumbai, January 2025</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card p-8 md:p-10 rounded-sm">
+                    <span class="quote-mark">"</span>
+                    <p class="text-lg leading-relaxed mb-8 -mt-8" style="color: var(--charcoal);">
+                        An experience beyond compare. The private styling sessions, the attention to heritage fabrics, and the impeccable craftsmanship made my bridal journey absolutely magical.
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-full overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" 
+                                 alt="Kavya Reddy" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-serif text-lg" style="color: var(--wine);">Kavya Reddy</h4>
+                            <p class="text-sm" style="color: var(--rose-gold);">Hyderabad, November 2024</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== GRAND CTA SECTION ========== -->
+    <section id="contact" class="relative py-32 md:py-40 px-6 overflow-hidden" style="background: linear-gradient(135deg, var(--wine) 0%, var(--wine-deep) 100%);">
+        <!-- Decorative Pattern -->
+        <div class="absolute inset-0 hero-pattern opacity-30"></div>
+        
+        <!-- Glow Effects -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 rounded-full opacity-10" style="background: radial-gradient(circle, var(--champagne) 0%, transparent 70%);"></div>
+        <div class="absolute bottom-0 right-1/4 w-80 h-80 rounded-full opacity-10" style="background: radial-gradient(circle, var(--champagne-light) 0%, transparent 70%);"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto text-center reveal">
+            <!-- Ornament -->
+            <div class="flex items-center justify-center gap-4 mb-8">
+                <span class="w-16 h-px" style="background: var(--champagne);"></span>
+                <svg class="w-6 h-6" style="color: var(--champagne);" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                </svg>
+                <span class="w-16 h-px" style="background: var(--champagne);"></span>
+            </div>
+
+            <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl xl:text-7xl mb-8 leading-tight text-white">
+                Your Story Deserves<br>
+                <span class="italic" style="color: var(--champagne);">An Extraordinary Beginning</span>
+            </h2>
+            
+            <p class="text-lg md:text-xl max-w-2xl mx-auto mb-12 leading-relaxed" style="color: var(--champagne-light);">
+                Every queen has a throne waiting for her. Let us craft the ensemble that marks the beginning of your forever. Your bridal journey awaits.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+                <a href="tel:+919876543210" class="group flex items-center gap-3 bg-white text-sm tracking-widest uppercase px-10 py-5 rounded-sm transition-all duration-300 hover:shadow-2xl hover:-translate-y-1" style="color: var(--wine);">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                    </svg>
+                    Call +91 98765 43210
+                </a>
+                <a href="mailto:appointments@maharanicouture.com" class="btn-secondary text-sm tracking-widest uppercase px-10 py-5 rounded-sm" style="color: var(--champagne); border-color: var(--champagne);">
+                    Request Appointment
+                </a>
+            </div>
+
+            <!-- Address -->
+            <div class="mt-16 pt-12" style="border-top: 1px solid rgba(212, 184, 150, 0.2);">
+                <p class="text-sm tracking-wider uppercase mb-2" style="color: var(--champagne);">Visit Our Atelier</p>
+                <p style="color: var(--champagne-light);">42, The Grand Arcade, Mehrauli | New Delhi, 110030</p>
+                <p class="mt-2 text-sm" style="color: var(--rose-gold);">By Appointment Only</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="py-16 px-6" style="background: var(--ivory);">
+        <div class="max-w-7xl mx-auto">
+            <!-- Top Section -->
+            <div class="grid md:grid-cols-4 gap-12 mb-16">
+                <!-- Brand -->
+                <div class="md:col-span-2">
+                    <a href="#" class="flex items-center gap-3 mb-6">
+                        <span class="font-serif text-3xl font-semibold tracking-wide" style="color: var(--wine);">Maharani</span>
+                        <span class="text-xs tracking-[0.3em] uppercase" style="color: var(--rose-gold);">Couture</span>
+                    </a>
+                    <p class="max-w-sm mb-6" style="color: var(--charcoal);">
+                        India's premier bridal atelier, where timeless traditions meet contemporary couture. Creating legacies, one bride at a time.
+                    </p>
+                    <!-- Social Links -->
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110" style="background: var(--champagne-light); color: var(--wine);">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110" style="background: var(--champagne-light); color: var(--wine);">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110" style="background: var(--champagne-light); color: var(--wine);">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110" style="background: var(--champagne-light); color: var(--wine);">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-serif text-lg mb-6" style="color: var(--wine);">Collections</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-sm hover:opacity-70 transition-opacity" style="color: var(--charcoal);">Bridal Sarees</a></li>
+                        <li><a href="#" class="text-sm hover:opacity-70 transition-opacity" style="color: var(--charcoal);">Wedding Lehengas</a></li>
+                        <li><a href="#" class="text-sm hover:opacity-70 transition-opacity" style="color: var(--charcoal);">Designer Suits</a></li>
+                        <li><a href="#" class="text-sm hover:opacity-70 transition-opacity" style="color: var(--charcoal);">Luxury Accessories</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-serif text-lg mb-6" style="color: var(--wine);">Contact</h4>
+                    <ul class="space-y-3">
+                        <li class="text-sm" style="color: var(--charcoal);">+91 98765 43210</li>
+                        <li class="text-sm" style="color: var(--charcoal);">appointments@maharanicouture.com</li>
+                        <li class="text-sm" style="color: var(--charcoal);">Mon - Sat: 10 AM - 7 PM</li>
+                        <li class="text-sm" style="color: var(--charcoal);">Sunday: By Appointment</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="section-divider mb-8"></div>
+
+            <!-- Bottom Section -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-sm" style="color: var(--rose-gold);">
+                <p>© 2025 Maharani Couture. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:opacity-70 transition-opacity">Privacy Policy</a>
+                    <a href="#" class="hover:opacity-70 transition-opacity">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // ===== Navbar Scroll Effect =====
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ===== Mobile Menu Toggle =====
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        menuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            mobileMenu.classList.toggle('active');
+            
+            // Animate hamburger
+            const spans = menuBtn.querySelectorAll('span');
+            if (isMenuOpen) {
+                spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+                spans[2].style.width = '24px';
+                document.body.style.overflow = 'hidden';
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+                spans[2].style.width = '16px';
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Close mobile menu on link click
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                isMenuOpen = false;
+                mobileMenu.classList.remove('active');
+                const spans = menuBtn.querySelectorAll('span');
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+                spans[2].style.width = '16px';
+                document.body.style.overflow = '';
+            });
+        });
+
+        // ===== Scroll Reveal Animation =====
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const revealPoint = 150;
+
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                
+                if (elementTop < windowHeight - revealPoint) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // ===== Smooth Scroll for Navigation Links =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const navHeight = navbar.offsetHeight;
+                    const targetPosition = targetElement.offsetTop - navHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ===== Parallax Effect on Hero (subtle) =====
+        const hero = document.querySelector('section');
+        
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            if (scrolled < window.innerHeight) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        });
+
+        // ===== Add Loading Animation =====
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '1';
+        });
+
+        // Initial state
+        document.body.style.opacity = '0';
+        document.body.style.transition = 'opacity 0.5s ease';
+        setTimeout(() => {
+            document.body.style.opacity = '1';
+        }, 100);
+    </script>
+</body>
+</html>
